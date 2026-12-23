@@ -8,13 +8,14 @@ authors:
 repository-code: "https://github.com/Leapfrog-LSA/osint-sources-disinfo-watchlist"
 abstract: >-
   Two companion datasets for open-source intelligence and due-diligence
-  work. Fonti_OSINT is a curated catalogue of 6,296 reliable, ongoing
+  work. Fonti_OSINT is a curated catalogue of 7,466 reliable, ongoing
   sources across media, open data, corporate registries, sanctions and
   PEP lists, cybersecurity intelligence and other domains, annotated with
   language, geographic scope, access type and RSS feed where available.
-  disinfo_sources_master is a watchlist of 103 documented disinformation
+  disinfo_sources_master is a watchlist of 226 documented disinformation
   domains, covering the Russian state-linked Doppelganger impersonation
-  clones and Italian fake-news and typo-squat networks, each recorded
+  clones, the PAPERWALL network of sites posing as local news outlets,
+  and Italian fake-news and typo-squat networks, each recorded
   with its attribution, a dated and linked documenting source, and level
   of evidence.
 keywords:
@@ -27,5 +28,5 @@ keywords:
   - source-reliability
   - due-diligence
 license: CC-BY-4.0
-version: 1.4.0
-date-released: "2026-11-16"
+version: 1.5.0
+date-released: "2026-12-23"
