@@ -11,6 +11,19 @@ structure or to the meaning of an existing column.
 
 ### Added
 
+- Six sources added by hand, each fetched and read on 2026-12-23:
+  **OpenAlex**, **OpenReview**, **AlgorithmWatch**, **OECD.AI** and the
+  **AI Incident Database** under `AI, LLM & Ricerca Scientifica`, and
+  **IDEAS/RePEc** under `Ricerca Economica & Policy`. 7,461 → 7,466 rows
+  with the removal below.
+
+  RePEc is entered at `ideas.repec.org`, its literature service, because
+  `repec.org` answers on plain HTTP only and could not be read from here.
+  AlgorithmWatch has no country: its home page does not state one, and the
+  imprint address tried was `404`. The feeds of AlgorithmWatch, the AI
+  Incident Database and OpenAlex (its blog's) were fetched and carry
+  entries; OECD.AI has none at the address tried, so the cell is empty.
+
 - 724 public authorities (`ror:2026-11`) and 202 open data portals
   (`dataportals:2026-11`). 6,296 → 7,222 rows.
 
@@ -111,6 +124,22 @@ structure or to the meaning of an existing column.
   `impersonated_outlet` carries the name the site gave itself when fetched,
   where it answered with one; `first_seen` is left empty, because the report
   gives no date per domain and a registration date is not a sighting.
+
+
+### Changed
+
+- **Papers With Code** now points at where it leads. Both
+  `paperswithcode.com` and `paperswithcode.com/datasets` redirect to
+  Hugging Face's papers page, seen from the maintainer's network and from
+  this one. The row is now *Hugging Face — Daily Papers*, at
+  `huggingface.co/papers`, and its note says where it came from.
+
+### Removed
+
+- **Papers With Code — Datasets.** The dataset catalogue it pointed to no
+  longer exists at any address: its URL lands on the same papers page as
+  the row above, and Hugging Face's own datasets are already in the
+  catalogue. Kept, it would have been a second row for one page.
 
 ## [1.4.0] — 2026-11-16
 

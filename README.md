@@ -50,12 +50,12 @@ sources["Paese / Area"].str.split("/")    # "GB/IE" -> ["GB", "IE"]
 
 ## `Fonti_OSINT.csv`
 
-7,461 sources across 12 macro-categories:
+7,466 sources across 12 macro-categories:
 
 | Category | Sources |
 |---|---:|
 | Media & Testate Giornalistiche | 2,274 |
-| Settori Specifici (AI/dev tools, finance, sector-specific) | 2,228 |
+| Settori Specifici (AI/dev tools, finance, sector-specific) | 2,233 |
 | Open Data & Trasparenza | 1,055 |
 | Registri Aziendali & Corporate Intelligence | 481 |
 | Statistiche & Dati Macroeconomici | 452 |
@@ -102,7 +102,7 @@ It exists so that a batch can be *measured* and, if it turns out to be bad, *rem
 
 Month granularity is deliberate: the batch is the unit a review sample accepts or rejects, and the unit the monthly link check can score. A finer timestamp would split one batch into many and make both meaningless.
 
-Empty means "not determined", as everywhere else here. The 5,058 unstamped rows are the ones that predate the column, plus the handful added one at a time since; the former were curated by hand over time and their origin is genuinely unknown, and labelling them with a guess would defeat the point of having the field.
+Empty means "not determined", as everywhere else here. The 5,063 unstamped rows are the ones that predate the column, plus the handful added one at a time since; the former were curated by hand over time and their origin is genuinely unknown, and labelling them with a guess would defeat the point of having the field.
 
 ### Field coverage
 
@@ -112,7 +112,7 @@ Optional fields are filled only where the value could be established from the so
 |---|---:|
 | `Note` | 100% |
 | `Paese / Area` | 92% |
-| `Lingua` | 86% |
+| `Lingua` | 87% |
 | `RSS Feed` | 15% |
 | `Accesso` | 5% |
 
