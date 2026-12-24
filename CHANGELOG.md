@@ -9,6 +9,16 @@ structure or to the meaning of an existing column.
 
 ## [Unreleased]
 
+### Changed
+
+- `RSS Feed` corrected on 28 rows. On 2026-12-24 the address on file
+  answered with an error, a web page or an empty feed, or, for The Quint,
+  carried the entertainment section only. Each new address is on the
+  source's own domain (Prachatai English now lives at `prachataienglish.com`,
+  where its old address redirects) and returned current entries in repeated
+  fetches from one network. RNZ Pacific now has the Pacific feed, not the
+  general one.
+
 ### Added
 
 - `RSS Feed` filled on 1,189 existing rows (1,108 → 2,297, 15% → 31%). No
