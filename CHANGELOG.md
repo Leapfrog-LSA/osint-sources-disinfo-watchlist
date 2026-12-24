@@ -11,6 +11,14 @@ structure or to the meaning of an existing column.
 
 ### Changed
 
+- `README.md` brought up to date after the feed work. The field-coverage
+  section no longer calls `RSS Feed` sparse "by nature": it says how the
+  column was filled and what an empty cell now means. The repeated-host
+  figures are re-measured after `v1.5.0` (123 hosts, 13 nested pairs), in
+  the README and in `scripts/validate.py`. The section on finding sources
+  says that the batches from other directories were read with one-off
+  scripts that are not in the repository.
+
 - `RSS Feed` corrected on 28 rows. On 2026-12-24 the address on file
   answered with an error, a web page or an empty feed, or, for The Quint,
   carried the entertainment section only. Each new address is on the
