@@ -116,7 +116,9 @@ Optional fields are filled only where the value could be established from the so
 | `RSS Feed` | 31% |
 | `Accesso` | 5% |
 
-`RSS Feed` and `Accesso` are sparse largely by nature: many entries are databases, portals and tools that publish no feed and have no single access tier.
+`Accesso` is sparse largely by nature: most entries are public bodies, databases and portals with no single access tier.
+
+`RSS Feed` was filled in December 2026: every source without a feed was tried at the address its home page advertises and at the usual paths, and a feed was entered only where it carried recent entries and belonged to the source of its row. An empty cell therefore means that no feed was found that way, or that one was found and not confirmed — some of those may exist. Many entries are registers, authorities and tools that publish none.
 
 ## `disinfo_sources_master.csv`
 
@@ -165,7 +167,7 @@ Two of its rules are worth knowing because they are deliberately narrow:
 
 **Duplicate URLs are compared by what they identify, not how they are spelled.** Scheme, `www.`, a default port and a trailing slash come off first, so `http://x.org/news` and `https://www.x.org/news/` are one row, not two. The query string stays — `?id=1` and `?id=2` are different pages.
 
-**A repeated host is a warning, not an error**, and only when one row's URL sits *inside* another's. 115 hosts appear on more than one row and almost all of them should: `bbc.com/news` and `bbc.com/news/world` are different desks. Flagging every repeated host would report a hundred pairs of nothing, so the check looks for nesting instead — which found 11 pairs when it was written, about a third of them one source entered twice under two names, and finds 9 on the catalogue today. That precision is too low to fail a build on, so these print, are counted, and leave the exit code alone.
+**A repeated host is a warning, not an error**, and only when one row's URL sits *inside* another's. 123 hosts appear on more than one row and almost all of them should: `bbc.com/news` and `bbc.com/news/world` are different desks. Flagging every repeated host would report a hundred pairs of nothing, so the check looks for nesting instead — which found 11 pairs when it was written, about a third of them one source entered twice under two names, and finds 13 on the catalogue today. That precision is too low to fail a build on, so these print, are counted, and leave the exit code alone.
 
 **A country code that disagrees with its own note is a warning too.** Every wrong country found so far has been a *valid* ISO code, so the format check accepts it and always will: `SD` for three South Sudanese outlets, `BZ` — Belize — for a South Tyrol paper, `BE` — Belgium — for a Belarusian one where a language tag had been copied into the wrong column, and `MX` for the Albuquerque Journal, from "New Mexico". Nothing in those rows is malformed; the only thing that disagrees is the prose beside them. So the check reads the place a `Note` opens with and compares it to the code. It is a warning because this catalogue deliberately files some sources by subject rather than by publisher — 38 North is a US think tank writing about North Korea — and those are indistinguishable from a mistake without reading the row.
 
@@ -218,7 +220,7 @@ python scripts/discover_candidates.py --source ifcn
 python scripts/discover_candidates.py --source opensanctions
 ```
 
-Two directories are wired up: the IFCN's verified signatories, and OpenSanctions' catalogue of the official publishers it aggregates. It never touches `Fonti_OSINT.csv` — it writes a separate review file with the same columns, for a human to check and merge by hand. The OpenSanctions source in particular needs that review: its publisher list is noisy enough that a keyword filter can't carry the whole job.
+Two directories are wired up: the IFCN's verified signatories, and OpenSanctions' catalogue of the official publishers it aggregates. The batches drawn from other directories — listed under [Where the data comes from](#where-the-data-comes-from) — were read with one-off scripts that are not in this repository; what they share with this one is the rule in [`scripts/name_check.py`](scripts/name_check.py), described below. It never touches `Fonti_OSINT.csv` — it writes a separate review file with the same columns, for a human to check and merge by hand. The OpenSanctions source in particular needs that review: its publisher list is noisy enough that a keyword filter can't carry the whole job.
 
 **A candidate that is alive is not yet a candidate that is who the directory says.** A directory's addresses go stale while still answering `200` with a full page. Of the addresses GLEIF's list of registration authorities gave in November 2026, three had changed hands — the ones listed for the Marshall Islands' Ministry of Finance and for the Bank of Sierra Leone now serve gambling pages — and GANHRI's member list links Spain's ombudsman to the Slovak human rights centre. So before a candidate becomes a row, its own page has to state its own name, and [`scripts/name_check.py`](scripts/name_check.py) is that rule:
 
