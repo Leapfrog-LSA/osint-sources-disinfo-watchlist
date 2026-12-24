@@ -27,6 +27,14 @@ structure or to the meaning of an existing column.
   fetches from one network. RNZ Pacific now has the Pacific feed, not the
   general one.
 
+### Removed
+
+- `RSS Feed` emptied on 43 rows whose address answers `404` or `410`
+  (2,297 → 2,254 rows with a feed). The answer was the same on 2026-12-24
+  from two networks, an ordinary connection and a cloud one, and on the last
+  check with two different clients. No working feed covering the whole source
+  was found in its place. The rows themselves stay.
+
 ### Added
 
 - `RSS Feed` filled on 1,189 existing rows (1,108 → 2,297, 15% → 31%). No
