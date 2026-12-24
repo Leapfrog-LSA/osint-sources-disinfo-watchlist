@@ -113,7 +113,7 @@ Optional fields are filled only where the value could be established from the so
 | `Note` | 100% |
 | `Paese / Area` | 92% |
 | `Lingua` | 87% |
-| `RSS Feed` | 15% |
+| `RSS Feed` | 31% |
 | `Accesso` | 5% |
 
 `RSS Feed` and `Accesso` are sparse largely by nature: many entries are databases, portals and tools that publish no feed and have no single access tier.

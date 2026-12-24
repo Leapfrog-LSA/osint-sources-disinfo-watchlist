@@ -9,6 +9,24 @@ structure or to the meaning of an existing column.
 
 ## [Unreleased]
 
+### Added
+
+- `RSS Feed` filled on 1,189 existing rows (1,108 → 2,297, 15% → 31%). No
+  row was added or removed and no other field changed.
+
+  Every source without a feed was tried on 2026-12-24 at the address its home
+  page advertises and at the usual paths. 1,504 had a feed with at least
+  three entries and a recent one. Each was fetched a second time, and 315
+  were left out: a feed shared by several rows or on another domain, a row
+  that points at a section of a site, entries that link elsewhere or nowhere,
+  comment feeds, feeds of one topic only, an empty title, or no answer the
+  second time. Those cells stay empty; some of them may be right.
+
+  A sample of 60, drawn with a fixed seed, was fetched once more and read:
+  all 60 belong to the source of their row. Two did not answer at first; one
+  did on a retry, and the feed of Tajikistan's Agency on Statistics did not,
+  after being read twice the same day. All fetches came from one network.
+
 ## [1.5.0] — 2026-12-23
 
 ### Added
